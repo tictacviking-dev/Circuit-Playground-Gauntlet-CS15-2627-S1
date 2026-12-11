@@ -1,22 +1,10 @@
-"""Task Overview:
-Whenever user presses either the A or B buttons:
-    - A tune for a nursery rhyme of your choice plays note by note using play_tone()
-    - You may look up the notes needed for this to work.
-    - Additionally, you may choose to play a different, non-nursery rhyme song. It just so happens that nursery rhymes are typically short and simple.
-"""
-from adafruit_circuitplayground.express import cpx
-
-# Setup code goes here
-# - Import libraries
-# - Set NeoPixel brightness
-# - Initialize variables
-# - Define functions
-# - And so on
+import time
+from adafruit_circuitplayground import cp
+notes = [262, 262, 392, 392, 440, 440, 392, 349, 349, 330, 330, 294, 294, 262]
 
 while True:
-    # Looping code goes here
-    # - Checking for inputs
-    # - Processing data
-    # - Updating outputs
-    # - And so on
+    if cp.button_a or cp.button_b:
+        for note in notes:
+            cp.play_tone(note, 0.4)
+            time.sleep(0.05)
     pass
